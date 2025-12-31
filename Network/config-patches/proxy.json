@@ -1,0 +1,39 @@
+{
+  "patches": [
+    {
+      "file": "/server/velocity.toml",
+      "ops": [
+        {
+          "$set": {
+            "path": "$.bind",
+            "value": "0.0.0.0:25565"
+          }
+        },
+        {
+          "$set": {
+            "path": "$.['player-info-forwarding-mode']",
+            "value": "MODERN"
+          }
+        },
+        {
+          "$set": {
+            "path": "$.servers",
+            "value": {
+              "backend1": "backend1:25565",
+              "backend2": "backend2:25565",
+              "try": [
+                "backend1"
+              ]
+            }
+          }
+        },
+        {
+          "$set": {
+            "path": "$.['forced-hosts']",
+            "value": {}
+          }
+        }
+      ]
+    }
+  ]
+}

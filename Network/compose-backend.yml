@@ -1,0 +1,21 @@
+services:
+  backend:
+    image: itzg/minecraft-server:2025.10.5
+    tty: true
+    stdin_open: true
+    environment:
+      EULA: "TRUE"
+      USE_AIKAR_FLAGS: "TRUE"
+      TYPE: "PAPER"
+      VERSION: "1.21.11"
+      ONLINE_MODE: "FALSE"
+      CFG_FORWARDING_SECRET_FILE: /run/secrets/forwarding-secret
+      PATCH_DEFINITIONS: /config-patches/backend.json
+    depends_on:
+      proxy:
+        condition: service_healthy
+    secrets:
+      - forwarding-secret
+    volumes:
+      - ./config-patches:/config-patches:ro
+      - ./data/shared/plugins:/plugins:ro

@@ -1,0 +1,45 @@
+services:
+  proxy:
+    image: itzg/mc-proxy:2025.10.0
+    tty: true
+    stdin_open: true
+    ports:
+      - "25565:25565"
+    environment:
+      TYPE: "VELOCITY"
+      VELOCITY_VERSION: "3.4.0-SNAPSHOT"
+      PATCH_DEFINITIONS: /config-patches/proxy.json
+    volumes:
+      - ./data/proxy:/server
+      - ./data/forwarding.secret:/server/forwarding.secret
+      - ./config-patches:/config-patches:ro
+  backend1:
+    extends:
+      file: compose-backend.yml
+      service: backend
+    volumes:
+      - ./data/backend1:/data
+  backend2:
+    extends:
+      file: compose-backend.yml
+      service: backend
+    volumes:
+      - ./data/backend2:/data
+  mysql:
+    image: mysql:8.0.40
+    environment:
+      MYSQL_DATABASE: mcdb
+      MYSQL_USER: mcdb
+      MYSQL_PASSWORD: mcdb
+      MYSQL_ROOT_PASSWORD: mcdb
+    # Expose port to allow connection from a GUI SQL client
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/mysql:/var/lib/mysql
+  redis:
+    image: redis:8.0-M02
+
+secrets:
+  forwarding-secret:
+    file: ./data/forwarding.secret
